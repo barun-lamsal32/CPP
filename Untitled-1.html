@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Rock Paper Scissors</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #667eea, #764ba2);
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .game-container {
+      background: #1e1e2f;
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.4);
+      text-align: center;
+      max-width: 400px;
+      width: 100%;
+    }
+    h1 {
+      margin-bottom: 1rem;
+      font-size: 1.8rem;
+    }
+    .score-board {
+      margin-bottom: 1.5rem;
+      font-size: 1.2rem;
+    }
+    .choices button {
+      margin: 0.5rem;
+      padding: 0.8rem 1.2rem;
+      font-size: 1rem;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      background: #444;
+      color: white;
+      transition: background 0.3s;
+    }
+    .choices button:hover {
+      background: #764ba2;
+    }
+    .results {
+      margin-top: 1.5rem;
+    }
+    #player-choice, #computer-choice {
+      margin: 0.3rem;
+      font-size: 1rem;
+    }
+    #winner-text {
+      margin-top: 1rem;
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="game-container">
+    <h1>🪨 Rock Paper Scissors ✂️</h1>
+    <div class="score-board">
+      <span class="player-label">You</span> vs <span class="computer-label">Computer</span>
+    </div>
+
+    <div class="choices">
+      <button onclick="play('rock')">🪨 Rock</button>
+      <button onclick="play('paper')">📜 Paper</button>
+      <button onclick="play('scissors')">✂️ Scissors</button>
+    </div>
+
+    <div class="results">
+      <p id="player-choice">You chose: -</p>
+      <p id="computer-choice">Computer chose: -</p>
+      <h2 id="winner-text">Make your move!</h2>
+    </div>
+  </div>
+
+  <script>
+    function play(playerChoice) {
+      const choices = ['rock', 'paper', 'scissors'];
+      const computerChoice = choices[Math.floor(Math.random() * 3)];
+
+      document.getElementById('player-choice').innerText = `You chose: ${emoji(playerChoice)}`;
+      document.getElementById('computer-choice').innerText = `Computer chose: ${emoji(computerChoice)}`;
+
+      const result = getWinner(playerChoice, computerChoice);
+      document.getElementById('winner-text').innerText = result;
+    }
+
+    function emoji(choice) {
+      if (choice === 'rock') return '🪨 Rock';
+      if (choice === 'paper') return '📜 Paper';
+      if (choice === 'scissors') return '✂️ Scissors';
+    }
+
+    function getWinner(user, computer) {
+      if (user === computer) return "😐 It's a Tie!";
+      if (
+        (user === 'rock' && computer === 'scissors') ||
+        (user === 'paper' && computer === 'rock') ||
+        (user === 'scissors' && computer === 'paper')
+      ) {
+        return "🎉 You Win!";
+      }
+      return "💻 Computer Wins!";
+    }
+  </script>
+</body>
+</html>
