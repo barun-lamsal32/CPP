@@ -9,6 +9,7 @@ int main (){
     cout<<"--------------------------------------------------\n";
     cout<<"                        While loop in C++\n";
     int j=0;
+    
     while(j<4){
         cout<<"This is basic while loop\n";
         j++;
